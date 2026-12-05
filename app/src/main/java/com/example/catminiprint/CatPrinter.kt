@@ -163,6 +163,7 @@ class CatPrinter(private val context: Context) {
     fun connect(device: BluetoothDevice) {
         if (gatt != null) disconnect()
         servicesDiscovered = false
+        log("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}).")
         log("Conectando em ${device.name} (${device.address})…")
         gatt = device.connectGatt(context, false, gattCallback, BluetoothDevice.TRANSPORT_LE)
     }
@@ -299,6 +300,22 @@ class CatPrinter(private val context: Context) {
             characteristic: BluetoothGattCharacteristic,
             value: ByteArray
         ) {
+            handleNotification(value)
+        }
+
+        @Suppress("DEPRECATION")
+        override fun onCharacteristicChanged(
+            gatt: BluetoothGatt,
+            characteristic: BluetoothGattCharacteristic
+        ) {
+            // Android 12 e anteriores chamam esta versão (sem o valor);
+            // a versão com o valor só existe a partir do Android 13.
+            // Sem ela, o app nunca recebe as respostas da impressora.
+            val value = characteristic.value ?: return
+            handleNotification(value)
+        }
+
+        private fun handleNotification(value: ByteArray) {
             if (useMxw01()) {
                 when (val n = Mxw01Protocol.parseNotification(value)) {
                     is Mxw01Protocol.Mxw01Notification.Pause -> {

@@ -51,25 +51,27 @@ ou falhar, confira no registro do app as mensagens de conexão e tente
 outro modelo no seletor (algumas variantes mudam pequenos detalhes
 do protocolo).
 
-### v1.1 — o que mudou
+### v2.0 — o protocolo certo para a MXW01
 
-A v1.0 conectava, mas não imprimia nada na MXW01. A causa era a
-sequência de impressão incompleta: faltavam os comandos de início de
-sessão, DPI, velocidade, energia e atualização, e o comando 0xBE era
-enviado com o valor errado. A v1.1 usa a sequência completa do projeto
-Cat-Printer (estado -> iniciar -> DPI 200 -> velocidade -> energia ->
-aplicar energia -> atualizar -> lattice), respeita o controle de fluxo
-(pausa/retomada) da impressora, usa avanço de papel de 2 bytes e
-adiciona:
+A v1.1 conectava, mas a MXW01 continuava sem imprimir nada — nem o
+avanço de papel funcionava. A causa eram dois problemas:
 
-- Botão "Testar avanço de papel": só avança o papel, sem imprimir.
-  Se o papel avançar, a comunicação BLE funciona e o problema é só
-  na impressão; se nem ele avançar, o problema é na conexão/envio.
-- Opção "Impressora nova (prefixo 0x12)": modelos novos como a MXW01
-  usam um prefixo 0x12 no comando de início de impressão. A opção já
-  vem marcada para os modelos MX e desmarcada para GB/GT.
-- Registro mais detalhado: cada falha de escrita e cada pausa da
-  impressora aparece no registro do app.
+1. **A MXW01 fala outro protocolo.** As impressoras GB01/GB02/GT01/
+   MX05 usam pacotes `51 78` com os dados na característica AE01. A
+   MXW01 (família V5X, como a JK01) usa pacotes `22 21`, comandos
+   diferentes (densidade `A2`, início `A9`, fim `AD`) e os dados de
+   imagem na característica AE03, com os bits em LSB-first. O app
+   mandava pacotes `51 78` e a impressora simplesmente ignorava tudo.
+   A v2.0 implementa o protocolo V5X (referência: projeto
+   inkless-pocket-cat, verificado no aparelho) para a MXW01 e mantém
+   o protocolo antigo para os outros modelos.
+2. **Os UUIDs do Bluetooth estavam com um dígito errado** (`...9a34fb`
+   em vez de `...9b34fb`), o que impedia o app de encontrar o serviço
+   da impressora. Corrigido na v2.0.
+
+Antes de imprimir na MXW01, **pressione o botão da impressora para
+acordá-la**. O teste "Testar avanço de papel" imprime linhas em
+branco (não existe comando de avanço nesse protocolo).
 
 ## Licença
 

@@ -68,18 +68,24 @@ class CatPrinter(private val context: Context) {
     private var gatt: BluetoothGatt? = null
     private var dataChar: BluetoothGattCharacteristic? = null
     private var rasterChar: BluetoothGattCharacteristic? = null
+    private var notify2Char: BluetoothGattCharacteristic? = null
     private var scanning = false
     private val foundDevices = LinkedHashMap<String, BluetoothDevice>()
+
+    @Volatile
+    private var servicesDiscovered = false
 
     @Volatile
     private var paused = false
 
     @Volatile
-    private var negotiatedMtu: Int = 185
+    private var negotiatedMtu: Int = 23
 
     @Volatile
     private var a9Status: Int? = null
+    @Volatile
     private var a9Latch = CountDownLatch(1)
+    @Volatile
     private var aaLatch = CountDownLatch(1)
 
     /** A MXW01 usa o protocolo V5X; os demais modelos usam o antigo. */
@@ -156,6 +162,7 @@ class CatPrinter(private val context: Context) {
     @SuppressLint("MissingPermission")
     fun connect(device: BluetoothDevice) {
         if (gatt != null) disconnect()
+        servicesDiscovered = false
         log("Conectando em ${device.name} (${device.address})…")
         gatt = device.connectGatt(context, false, gattCallback, BluetoothDevice.TRANSPORT_LE)
     }
@@ -171,6 +178,8 @@ class CatPrinter(private val context: Context) {
         gatt = null
         dataChar = null
         rasterChar = null
+        notify2Char = null
+        servicesDiscovered = false
         paused = false
     }
 
@@ -200,12 +209,27 @@ class CatPrinter(private val context: Context) {
         @SuppressLint("MissingPermission")
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
-                log("Conectado. Pedindo MTU e descobrindo serviços…")
+                log("Conectado. Pedindo MTU…")
+                // O MTU é pedido primeiro e a descoberta de serviços só
+                // começa quando ele responde: o Android descarta a segunda
+                // operação se as duas forem pedidas ao mesmo tempo, e sem
+                // a descoberta o app nunca encontra o serviço da impressora.
                 gatt.requestMtu(256)
-                gatt.discoverServices()
+                Handler(Looper.getMainLooper()).postDelayed({
+                    if (!servicesDiscovered) {
+                        log("MTU não respondeu; descobrindo serviços mesmo assim…")
+                        try {
+                            gatt.discoverServices()
+                        } catch (e: Exception) {
+                            // Ignora.
+                        }
+                    }
+                }, 2000)
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 dataChar = null
                 rasterChar = null
+                notify2Char = null
+                servicesDiscovered = false
                 this@CatPrinter.gatt = null
                 paused = false
                 log("Desconectado.")
@@ -216,10 +240,31 @@ class CatPrinter(private val context: Context) {
         override fun onMtuChanged(gatt: BluetoothGatt, mtu: Int, status: Int) {
             negotiatedMtu = mtu
             log("MTU negociado: $mtu")
+            if (!servicesDiscovered) {
+                gatt.discoverServices()
+            }
+        }
+
+        override fun onDescriptorWrite(
+            gatt: BluetoothGatt,
+            descriptor: BluetoothGattDescriptor,
+            status: Int
+        ) {
+            // Quando a ativação das notificações da AE02 termina, ativa
+            // as da AE04 (segundo canal da MXW01). Uma de cada vez, pois
+            // o Android também descarta escritas simultâneas.
+            if (status == BluetoothGatt.GATT_SUCCESS && useMxw01()) {
+                val n2 = notify2Char
+                if (n2 != null) {
+                    notify2Char = null
+                    enableNotifications(gatt, n2)
+                }
+            }
         }
 
         @SuppressLint("MissingPermission")
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
+            servicesDiscovered = true
             val service = gatt.getService(UUID.fromString(Mxw01Protocol.SERVICE_UUID_STR))
             if (service == null) {
                 log("Serviço ae30 não encontrado nesta impressora.")
@@ -228,9 +273,8 @@ class CatPrinter(private val context: Context) {
             dataChar = service.getCharacteristic(UUID.fromString(Mxw01Protocol.CHAR_CONTROL_UUID_STR))
             val notifyChar = service.getCharacteristic(UUID.fromString(Mxw01Protocol.CHAR_NOTIFY_UUID_STR))
             rasterChar = service.getCharacteristic(UUID.fromString(Mxw01Protocol.CHAR_DATA_UUID_STR))
-            val notify2Char = service.getCharacteristic(UUID.fromString(Mxw01Protocol.CHAR_NOTIFY2_UUID_STR))
+            notify2Char = service.getCharacteristic(UUID.fromString(Mxw01Protocol.CHAR_NOTIFY2_UUID_STR))
             enableNotifications(gatt, notifyChar)
-            enableNotifications(gatt, notify2Char)
             if (dataChar == null) {
                 log("Característica ae01 não encontrada nesta impressora.")
                 return

@@ -99,10 +99,13 @@ class MainActivity : AppCompatActivity() {
         imagePreview = findViewById(R.id.imagePreview)
 
         // Modelos MX são os mais novos e usam o prefixo 0x12; GB/GT antigos não.
+        // A opção só vale para o protocolo antigo: a MXW01 usa outro
+        // protocolo e não tem essa opção.
         spinnerModel.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
                 val model = spinnerModel.selectedItem.toString()
                 checkNewKind.isChecked = model.startsWith("MX")
+                checkNewKind.visibility = if (model.startsWith("MXW")) View.GONE else View.VISIBLE
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {}
@@ -221,6 +224,9 @@ class MainActivity : AppCompatActivity() {
         printer.model = spinnerModel.selectedItem.toString()
         printer.newKind = checkNewKind.isChecked
         appendLog("Modelo selecionado: ${printer.model} (novo: ${printer.newKind})")
+        if (printer.model.startsWith("MXW")) {
+            appendLog("Lembre-se: pressione o botão da impressora para acordá-la antes de imprimir.")
+        }
         printer.connect(device)
     }
 

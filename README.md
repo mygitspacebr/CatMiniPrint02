@@ -91,6 +91,20 @@ problemas reais na conexão, que podem explicar o silêncio total:
    (antes assumia 185; agora começa em 23, o padrão, e sobe para 180
    quando a impressora confirma o MTU maior).
 
+### v2.2 — respostas da impressora no Android 12 e anteriores
+
+A v2.1 também não imprimiu. Achei o problema: o app só tratava as
+respostas da impressora pela função que só existe a partir do
+Android 13. No Android 12 e anteriores, o sistema chama outra
+função (sem o valor da notificação), que o app não tratava — então
+as respostas (confirmação de início, confirmação de impressão,
+firmware, serial) nunca chegavam ao app. O app mandava os comandos,
+esperava 5 s por uma confirmação que nunca vinha e desistia.
+
+Agora as duas funções existem e mandam para o mesmo tratamento.
+O registro também passa a mostrar a versão do Android do celular
+na conexão, para facilitar o diagnóstico.
+
 ## Licença
 
 Código escrito do zero para este projeto. O protocolo usado é documentado

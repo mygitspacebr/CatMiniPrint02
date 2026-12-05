@@ -73,6 +73,24 @@ Antes de imprimir na MXW01, **pressione o botão da impressora para
 acordá-la**. O teste "Testar avanço de papel" imprime linhas em
 branco (não existe comando de avanço nesse protocolo).
 
+### v2.1 — conexão BLE em ordem
+
+A v2.0 ainda não imprimia. Revisando o código, achei mais dois
+problemas reais na conexão, que podem explicar o silêncio total:
+
+1. **O app pedia o MTU e a descoberta de serviços ao mesmo tempo.**
+   O Android descarta a segunda operação quando as duas são pedidas
+   juntas — então a descoberta podia nunca acontecer e o app nunca
+   encontrava o serviço da impressora, mesmo com o Bluetooth ligado.
+   Agora o MTU é pedido primeiro e a descoberta só começa quando ele
+   responde (com uma segunda chance após 2 s se ele não responder).
+2. **A confirmação de início de impressão podia se perder** entre a
+   thread do Bluetooth e a thread da impressão. Agora os sinalizadores
+   são compartilhados corretamente entre as duas.
+3. **O tamanho dos blocos de dados passa a usar o MTU confirmado**
+   (antes assumia 185; agora começa em 23, o padrão, e sobe para 180
+   quando a impressora confirma o MTU maior).
+
 ## Licença
 
 Código escrito do zero para este projeto. O protocolo usado é documentado

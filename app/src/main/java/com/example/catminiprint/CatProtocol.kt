@@ -44,9 +44,9 @@ object CatProtocol {
     const val PRINTER_WIDTH = 384
     const val BYTES_PER_LINE = 48
 
-    const val SERVICE_UUID_STR = "0000ae30-0000-1000-8000-00805f9a34fb"
-    const val CHAR_DATA_UUID_STR = "0000ae01-0000-1000-8000-00805f9a34fb"
-    const val CHAR_NOTIFY_UUID_STR = "0000ae02-0000-1000-8000-00805f9a34fb"
+    const val SERVICE_UUID_STR = "0000ae30-0000-1000-8000-00805f9b34fb"
+    const val CHAR_DATA_UUID_STR = "0000ae01-0000-1000-8000-00805f9b34fb"
+    const val CHAR_NOTIFY_UUID_STR = "0000ae02-0000-1000-8000-00805f9b34fb"
 
     const val CMD_RETRACT: Byte = 0xA0.toByte()
     const val CMD_FEED: Byte = 0xA1.toByte()

@@ -525,13 +525,8 @@ class CatPrinter(private val context: Context) {
      * B1 -> A7 -> A2 (densidade) -> A9 (aguarda resposta) -> linhas
      * para AE03 em blocos de até 180 bytes -> AD -> aguarda AA -> 2 s.
      * Deve rodar fora da thread principal.
-     *
-     * `finalize = false` pula o AD final: o AD dispara o avanço extra
-     * de fim de impressão da impressora (medido: ~13 mm a mais), então
-     * só o avanço de papel usa sem finalizar — o papel anda só as
-     * linhas enviadas. Impressões normais sempre finalizam.
      */
-    private fun printMxw01(bitmap: Bitmap, rotationDegrees: Int, finalize: Boolean = true) {
+    private fun printMxw01(bitmap: Bitmap, rotationDegrees: Int) {
         val rotated = CatProtocol.rotateBitmap(bitmap, rotationDegrees)
         val scaled = CatProtocol.scaleToWidth(rotated)
         val raster = Mxw01Protocol.bitmapToRaster(scaled)
@@ -572,14 +567,6 @@ class CatPrinter(private val context: Context) {
         // Todas as linhas foram enviadas: contam no odômetro mesmo que
         // a confirmação AA não chegue (o papel já foi impresso).
         addRows(rows)
-        if (!finalize) {
-            // Avanço de papel: sem o AD a impressora não faz o avanço
-            // extra de fim de impressão; o papel anda só as linhas
-            // enviadas. Espera 1 s para o último bloco chegar.
-            log("Avanço concluído.")
-            Thread.sleep(1000)
-            return
-        }
         sendControl(Mxw01Protocol.FINALIZE, "finalizar (AD)")
         val done = aaLatch.await(60, TimeUnit.SECONDS)
         if (done) {
@@ -621,9 +608,11 @@ class CatPrinter(private val context: Context) {
      * Só avança: a impressora não tem comando nem mecanismo para
      * recuar o papel.
      *
-     * Na MXW01 o avanço vai sem o AD final: o AD dispara o avanço
-     * extra de fim de impressão (~13 mm medidos), maior que os 3 mm
-     * pedidos — por isso antes o botão andava 16 mm no total.
+     * O avanço vai como uma impressão normal (com AD): sem o AD a
+     * impressora não imprime as linhas (testado na v2.5 — o botão não
+     * fazia nada). O AD dispara o avanço extra de fim de impressão da
+     * impressora (~13 mm), então o botão anda 16 mm no total; é o
+     * comportamento da impressora, não dá para evitar por aqui.
      */
     fun advancePaperMm(mm: Double) {
         if (!isConnected) {
@@ -637,7 +626,7 @@ class CatPrinter(private val context: Context) {
                 Mxw01Protocol.PRINTER_WIDTH, rows, Bitmap.Config.ARGB_8888
             )
             blank.eraseColor(Color.WHITE)
-            printMxw01(blank, 0, finalize = false)
+            printMxw01(blank, 0)
         } else {
             val ok = writeRaw(CatProtocol.feedPacket(rows))
             if (ok) {

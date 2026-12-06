@@ -105,6 +105,29 @@ Agora as duas funções existem e mandam para o mesmo tratamento.
 O registro também passa a mostrar a versão do Android do celular
 na conexão, para facilitar o diagnóstico.
 
+### v2.3 — ícone, bateria, menu, odômetro, backup e avanço de papel
+
+- **Ícone novo:** rosto de gato em traços brancos sobre azul, baseado
+  na imagem enviada (vetor gerado a partir do desenho original).
+  Ícone adaptativo (qualquer formato de máscara do launcher).
+- **Bateria:** a carga (%) aparece no canto superior esquerdo da tela
+  inicial, abaixo do nome do app. Vem da resposta de status A1 da
+  impressora; até a primeira resposta, mostra "--%".
+- **Menu (três pontinhos, canto superior direito):** Odômetro, Backup
+  (Exportar / Importar), Ajuda e Sobre.
+- **Odômetro:** total impresso em metros, com duas casas decimais
+  (ex.: 0,00m). Conta 0,127 mm por linha a 200 DPI, incluindo os
+  avanços de papel. O valor fica guardado no aparelho.
+- **Backup:** exporta o total impresso para um arquivo JSON e importa
+  de volta, para troca de celular.
+- **Ajuda:** tela com todas as funções do app e como usá-las.
+- **Sobre:** logo, nome, versão, "Criação: Ricardo Barabas",
+  "Código: Muse IA" e "© 2026–[ano corrente]" (o ano final é dinâmico).
+- **Avançar papel +3 mm:** botão na tela inicial que avança 3 mm por
+  toque (24 linhas). Não há botão de recuar: a impressora não tem
+  comando nem mecanismo para voltar o papel — o papel só anda para
+  frente.
+
 ## Licença
 
 Código escrito do zero para este projeto. O protocolo usado é documentado

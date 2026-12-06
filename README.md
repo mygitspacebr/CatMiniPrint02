@@ -128,6 +128,22 @@ na conexão, para facilitar o diagnóstico.
   comando nem mecanismo para voltar o papel — o papel só anda para
   frente.
 
+### v2.4 — botão Voltar e chave fixa de assinatura
+
+- **Botão Voltar:** seta para a esquerda no canto superior esquerdo,
+  ao lado do nome da tela, em Odômetro, Backup, Ajuda e Sobre. Volta
+  para a tela inicial.
+- **Chave fixa de assinatura (debug):** todo build passa a ser assinado
+  com a mesma chave, guardada em `app/debug.keystore.b64` (a API do
+  GitHub não aceita arquivo binário, por isso a chave vai em base64 e
+  o workflow a decodifica antes do build). Com isso, o APK novo
+  instala por cima do anterior sem precisar desinstalar.
+  Atenção: a v2.3 foi assinada com uma chave gerada na hora pelo
+  servidor do GitHub, diferente desta — então a v2.4 ainda precisa
+  de uma desinstalação da v2.3 antes de instalar. Da v2.4 em diante,
+  as atualizações instalam por cima. Antes de desinstalar, use o
+  Backup para salvar o total impresso e importe de volta depois.
+
 ## Licença
 
 Código escrito do zero para este projeto. O protocolo usado é documentado

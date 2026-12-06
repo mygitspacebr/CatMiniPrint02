@@ -3,10 +3,18 @@
     <string name="app_name">Cat Mini Print</string>
     <string name="title_connection">Impressora</string>
     <string name="status_disconnected">Desconectado</string>
+    <string name="battery_unknown">Bateria: --%</string>
+    <string name="battery_format">Bateria: %1$d%%</string>
+    <string name="menu_description">Menu</string>
+    <string name="menu_odometer">Odômetro</string>
+    <string name="menu_backup">Backup (Exportar / Importar)</string>
+    <string name="menu_help">Ajuda</string>
+    <string name="menu_about">Sobre</string>
     <string name="btn_scan">Buscar impressora</string>
     <string name="btn_connect">Conectar</string>
     <string name="btn_disconnect">Desconectar</string>
     <string name="btn_test_feed">Testar avanço de papel</string>
+    <string name="btn_advance_paper">Avançar papel +3 mm</string>
     <string name="label_new_kind">Impressora nova (prefixo 0x12)</string>
     <string name="label_device">Impressora encontrada</string>
     <string name="label_model">Modelo</string>
@@ -32,6 +40,27 @@
     <string name="rotation_90">90°</string>
     <string name="rotation_180">180°</string>
     <string name="rotation_270">270°</string>
+
+    <string name="odometer_title">Odômetro</string>
+    <string name="odometer_total_label">Total impresso:</string>
+    <string name="odometer_note">Soma de todo o papel impresso e avançado desde a instalação, contando 0,127 mm por linha (200 DPI). O backup salva esse valor.</string>
+
+    <string name="backup_title">Backup (Exportar / Importar)</string>
+    <string name="backup_intro">Salve o total impresso num arquivo JSON para levar para outro celular, ou restaure um backup feito antes.</string>
+    <string name="backup_current">Total impresso atual: %1$s m</string>
+    <string name="btn_export_backup">Exportar backup</string>
+    <string name="btn_import_backup">Importar backup</string>
+    <string name="backup_exported">Backup exportado.</string>
+    <string name="backup_export_failed">Falha ao exportar o backup: %1$s</string>
+    <string name="backup_imported">Backup importado. Total impresso restaurado.</string>
+    <string name="backup_import_failed">Falha ao importar o backup: %1$s</string>
+
+    <string name="help_title">Ajuda</string>
+    <string name="help_text">1. Conectar\nToque em Buscar impressora e escolha a sua na lista. Depois toque em Conectar. A luz da impressora para de piscar quando conecta. Na MXW01, pressione o botão da impressora para acordá-la antes de imprimir.\n\n2. Imprimir texto\nDigite o texto, escolha a rotação e toque em Imprimir texto.\n\n3. Imprimir foto ou imagem\nToque em Escolher imagem, selecione na galeria e toque em Imprimir imagem.\n\n4. Imprimir QR Code\nDigite o conteúdo e toque em Imprimir QR Code.\n\n5. Impressão em lote\nAdicione textos, imagens e QR Codes ao lote e toque em Imprimir lote. Os itens saem em sequência, com avanço de papel entre eles.\n\n6. Papel\nTestar avanço de papel avança um pedaço maior, para conferir. Avançar papel +3 mm avança 3 mm por toque. O papel só avança: a impressora não consegue recuar o papel.\n\n7. Bateria\nA carga da bateria aparece no canto superior esquerdo da tela inicial, abaixo do nome do app, quando a impressora envia o status (ao conectar e durante a impressão).\n\n8. Odômetro\nNo menu (três pontinhos no canto superior direito), toque em Odômetro para ver o total já impresso, em metros.\n\n9. Backup\nNo menu, toque em Backup (Exportar / Importar) para salvar o total impresso num arquivo JSON ou restaurar num aparelho novo.\n\n10. Modelo\nEscolha o modelo da sua impressora. A MXW01 usa o protocolo V5X; GB01, GB02, GB03, MX05, MX06 e MX10 usam o protocolo antigo.</string>
+
+    <string name="about_version">Versão %1$s</string>
+    <string name="about_created_by">Criação: Ricardo Barabas</string>
+    <string name="about_code_by">Código: Muse IA</string>
 
     <string-array name="printer_models">
         <item>MXW01</item>

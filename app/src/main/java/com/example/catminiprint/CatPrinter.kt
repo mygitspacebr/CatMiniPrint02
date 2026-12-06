@@ -21,6 +21,7 @@ import android.os.Looper
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 
 /** Um item da fila de impressão em lote. */
 sealed class PrintItem {
@@ -47,6 +48,43 @@ class CatPrinter(private val context: Context) {
     var onLog: ((String) -> Unit)? = null
     var onConnected: ((String) -> Unit)? = null
     var onDisconnected: (() -> Unit)? = null
+
+    /** Chamado quando a impressora envia o status com a carga da bateria (%). */
+    var onBattery: ((Int) -> Unit)? = null
+
+    /** Última carga da bateria informada pela impressora, em %, ou null. */
+    var lastBattery: Int? = null
+        private set
+
+    companion object {
+        private const val PREFS_NAME = "catminiprint"
+        private const val KEY_TOTAL_ROWS = "total_rows"
+
+        /** Altura de uma linha de impressão a 200 DPI, em milímetros. */
+        const val MM_PER_ROW = 25.4 / 200.0 // 0,127 mm
+
+        /** Total de linhas impressas e avançadas, guardado no aparelho. */
+        fun getTotalRows(context: Context): Long =
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getLong(KEY_TOTAL_ROWS, 0L)
+
+        fun setTotalRows(context: Context, rows: Long) {
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit().putLong(KEY_TOTAL_ROWS, rows).apply()
+        }
+
+        /** Total impresso em metros, a partir das linhas guardadas. */
+        fun getTotalMeters(context: Context): Double =
+            getTotalRows(context) * MM_PER_ROW / 1000.0
+    }
+
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    /** Soma linhas ao odômetro (papel impresso ou avançado). */
+    private fun addRows(n: Int) {
+        if (n <= 0) return
+        prefs.edit().putLong(KEY_TOTAL_ROWS, prefs.getLong(KEY_TOTAL_ROWS, 0L) + n).apply()
+    }
 
     /** Modelo selecionado na tela (MXW01, GB01, GB02, GB03, MX05, MX06, MX10). */
     var model: String = "MXW01"
@@ -342,6 +380,8 @@ class CatPrinter(private val context: Context) {
                         log("Serial: ${n.text}")
                     }
                     is Mxw01Protocol.Mxw01Notification.Status -> {
+                        lastBattery = n.battery
+                        onBattery?.invoke(n.battery)
                         log("Status: estado=${n.state} bateria=${n.battery}% temp=${n.temperature}")
                     }
                     is Mxw01Protocol.Mxw01Notification.WantsStatusPoll -> {
@@ -473,6 +513,8 @@ class CatPrinter(private val context: Context) {
             Thread.sleep(15)
         }
         finishPrint()
+        // Linhas da imagem + avanço de 128 linhas no final.
+        addRows(lines.size + 128)
         log("Impressão concluída.")
     }
 
@@ -522,6 +564,9 @@ class CatPrinter(private val context: Context) {
             offset = end
             Thread.sleep(30)
         }
+        // Todas as linhas foram enviadas: contam no odômetro mesmo que
+        // a confirmação AA não chegue (o papel já foi impresso).
+        addRows(rows)
         sendControl(Mxw01Protocol.FINALIZE, "finalizar (AD)")
         val done = aaLatch.await(60, TimeUnit.SECONDS)
         if (done) {
@@ -554,7 +599,37 @@ class CatPrinter(private val context: Context) {
         }
         log("Testando avanço de papel…")
         val ok = writeRaw(CatProtocol.feedPacket(128))
+        if (ok) addRows(128)
         log(if (ok) "Comando de avanço enviado." else "Falha ao enviar o avanço.")
+    }
+
+    /**
+     * Avança o papel em milímetros (3 mm = 24 linhas a 200 DPI).
+     * Só avança: a impressora não tem comando nem mecanismo para
+     * recuar o papel.
+     */
+    fun advancePaperMm(mm: Double) {
+        if (!isConnected) {
+            log("Não conectado a nenhuma impressora.")
+            return
+        }
+        val rows = (mm / MM_PER_ROW).roundToInt().coerceAtLeast(1)
+        log("Avançando o papel $mm mm ($rows linhas)…")
+        if (useMxw01()) {
+            val blank = Bitmap.createBitmap(
+                Mxw01Protocol.PRINTER_WIDTH, rows, Bitmap.Config.ARGB_8888
+            )
+            blank.eraseColor(Color.WHITE)
+            printMxw01(blank, 0)
+        } else {
+            val ok = writeRaw(CatProtocol.feedPacket(rows))
+            if (ok) {
+                addRows(rows)
+                log("Papel avançado.")
+            } else {
+                log("Falha ao avançar o papel.")
+            }
+        }
     }
 
     // ---------------- Impressão (geral) ----------------
@@ -615,7 +690,8 @@ class CatPrinter(private val context: Context) {
                 if (useMxw01()) {
                     testFeedMxw01()
                 } else {
-                    writeRaw(CatProtocol.feedPacket(16))
+                    val ok = writeRaw(CatProtocol.feedPacket(16))
+                    if (ok) addRows(16)
                 }
                 Thread.sleep(300)
             }

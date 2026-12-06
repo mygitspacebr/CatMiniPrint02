@@ -17,7 +17,9 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.PopupMenu
 import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
@@ -35,6 +37,7 @@ class MainActivity : AppCompatActivity() {
     private var selectedDevice: BluetoothDevice? = null
 
     private lateinit var statusText: TextView
+    private lateinit var batteryText: TextView
     private lateinit var logText: TextView
     private lateinit var scrollLog: ScrollView
     private lateinit var batchText: TextView
@@ -82,11 +85,18 @@ class MainActivity : AppCompatActivity() {
         printer.onDisconnected = {
             runOnUiThread {
                 statusText.text = getString(R.string.status_disconnected)
+                batteryText.text = getString(R.string.battery_unknown)
                 appendLog("Desconectado.")
+            }
+        }
+        printer.onBattery = { pct ->
+            runOnUiThread {
+                batteryText.text = getString(R.string.battery_format, pct)
             }
         }
 
         statusText = findViewById(R.id.statusText)
+        batteryText = findViewById(R.id.batteryText)
         logText = findViewById(R.id.logText)
         scrollLog = findViewById(R.id.scrollLog)
         batchText = findViewById(R.id.batchText)
@@ -129,6 +139,26 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.btnTestFeed).setOnClickListener {
             Thread { printer.testFeed() }.start()
+        }
+        findViewById<Button>(R.id.btnAdvancePaper).setOnClickListener {
+            Thread { printer.advancePaperMm(3.0) }.start()
+        }
+        findViewById<ImageButton>(R.id.btnMenu).setOnClickListener { view ->
+            val menu = PopupMenu(this, view)
+            menu.menu.add(0, 1, 0, getString(R.string.menu_odometer))
+            menu.menu.add(0, 2, 0, getString(R.string.menu_backup))
+            menu.menu.add(0, 3, 0, getString(R.string.menu_help))
+            menu.menu.add(0, 4, 0, getString(R.string.menu_about))
+            menu.setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    1 -> startActivity(Intent(this, OdometerActivity::class.java))
+                    2 -> startActivity(Intent(this, BackupActivity::class.java))
+                    3 -> startActivity(Intent(this, HelpActivity::class.java))
+                    4 -> startActivity(Intent(this, AboutActivity::class.java))
+                }
+                true
+            }
+            menu.show()
         }
         findViewById<Button>(R.id.btnPrintText).setOnClickListener { onPrintTextClicked() }
         findViewById<Button>(R.id.btnPickImage).setOnClickListener {

@@ -11,11 +11,27 @@ android {
         applicationId = "com.example.catminiprint"
         minSdk = 26
         targetSdk = 34
-        versionCode = 6
-        versionName = "2.3"
+        versionCode = 7
+        versionName = "2.4"
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            // Chave fixa de depuração: todo build usa a mesma chave, então
+            // o APK novo instala por cima do anterior sem desinstalar.
+            // O arquivo vem de app/debug.keystore.b64, decodificado pelo
+            // workflow antes do build (a API do GitHub não aceita binário).
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

@@ -5,6 +5,7 @@
     <string name="status_disconnected">Desconectado</string>
     <string name="battery_unknown">Bateria: --%</string>
     <string name="battery_format">Bateria: %1$d%%</string>
+    <string name="back_description">Voltar</string>
     <string name="menu_description">Menu</string>
     <string name="menu_odometer">Odômetro</string>
     <string name="menu_backup">Backup (Exportar / Importar)</string>

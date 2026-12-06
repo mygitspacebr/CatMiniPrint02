@@ -38,7 +38,10 @@ class BackupActivity : AppCompatActivity() {
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
         statusText = findViewById(R.id.backupStatus)
         findViewById<Button>(R.id.btnExportBackup).setOnClickListener {
-            exportLauncher.launch("cat-mini-print-backup.json")
+            // Nome com data e hora da exportação, para não sobrescrever
+            // backups anteriores: CatMiniPrint-BKP-20261206-193045.json
+            val timestamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+            exportLauncher.launch("CatMiniPrint-BKP-$timestamp.json")
         }
         findViewById<Button>(R.id.btnImportBackup).setOnClickListener {
             importLauncher.launch(arrayOf("application/json"))

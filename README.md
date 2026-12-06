@@ -160,6 +160,16 @@ na conexão, para facilitar o diagnóstico.
   papel anda só os 3 mm. Impressões normais, teste de avanço e lote
   continuam com o AD como antes.
 
+### v2.6 — botão de avanço volta como na v2.4
+
+- **Avanço de papel +3 mm revertido:** a correção da v2.5 não
+  funcionou — sem o AD a impressora não imprime as linhas em branco
+  (o botão não fazia nada; ela só imprime as linhas quando o trabalho
+  é finalizado com o AD). O botão volta a funcionar como na v2.4
+  (impressão normal com AD), avançando 16 mm no total: os 3 mm
+  pedidos mais os ~13 mm do avanço extra de fim de impressão da
+  impressora. O nome do arquivo de backup da v2.5 foi mantido.
+
 ## Licença
 
 Código escrito do zero para este projeto. O protocolo usado é documentado

@@ -144,6 +144,22 @@ na conexão, para facilitar o diagnóstico.
   as atualizações instalam por cima. Antes de desinstalar, use o
   Backup para salvar o total impresso e importe de volta depois.
 
+### v2.5 — nome do backup e avanço de papel exato
+
+- **Nome do arquivo de backup:** agora sai como
+  `CatMiniPrint-BKP-aaaammdd-hhmmss.json` (exemplo:
+  `CatMiniPrint-BKP-20261206-193045.json`), com a data e a hora da
+  exportação, para não sobrescrever backups anteriores.
+- **Avanço de papel +3 mm corrigido:** antes o botão andava 16 mm no
+  total — os 3 mm pedidos mais ~13 mm de um avanço extra que a
+  impressora faz sozinha ao fim de todo trabalho de impressão
+  (disparado pelo comando AD de finalizar; a ferramenta de referência
+  avisa que desconectar cedo "corta esse avanço"). Descontar linhas
+  não resolveria, porque o extra (13 mm) é maior que os 3 mm pedidos.
+  Agora só o botão de avanço manda as linhas sem o AD final, então o
+  papel anda só os 3 mm. Impressões normais, teste de avanço e lote
+  continuam com o AD como antes.
+
 ## Licença
 
 Código escrito do zero para este projeto. O protocolo usado é documentado

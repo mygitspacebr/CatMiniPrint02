@@ -7,7 +7,7 @@
     <string name="battery_format">Bateria: %1$d%%</string>
     <string name="back_description">Voltar</string>
     <string name="menu_description">Menu</string>
-    <string name="menu_odometer">Odômetro</string>
+    <string name="menu_odometer">Hodômetro</string>
     <string name="menu_backup">Backup (Exportar / Importar)</string>
     <string name="menu_help">Ajuda</string>
     <string name="menu_about">Sobre</string>
@@ -22,6 +22,8 @@
     <string name="label_rotation">Rotação da impressão</string>
     <string name="label_text">Texto</string>
     <string name="hint_text">Digite o texto para imprimir…</string>
+    <string name="label_text_size">Tamanho da fonte</string>
+    <string name="label_text_align">Alinhamento do texto</string>
     <string name="btn_print_text">Imprimir texto</string>
     <string name="label_image">Foto / imagem</string>
     <string name="btn_pick_image">Escolher imagem</string>
@@ -42,7 +44,7 @@
     <string name="rotation_180">180°</string>
     <string name="rotation_270">270°</string>
 
-    <string name="odometer_title">Odômetro</string>
+    <string name="odometer_title">Hodômetro</string>
     <string name="odometer_total_label">Total impresso:</string>
     <string name="odometer_note">Soma de todo o papel impresso e avançado desde a instalação, contando 0,127 mm por linha (200 DPI). O backup salva esse valor.</string>
 
@@ -57,7 +59,7 @@
     <string name="backup_import_failed">Falha ao importar o backup: %1$s</string>
 
     <string name="help_title">Ajuda</string>
-    <string name="help_text">1. Conectar\nToque em Buscar impressora e escolha a sua na lista. Depois toque em Conectar. A luz da impressora para de piscar quando conecta. Na MXW01, pressione o botão da impressora para acordá-la antes de imprimir.\n\n2. Imprimir texto\nDigite o texto, escolha a rotação e toque em Imprimir texto.\n\n3. Imprimir foto ou imagem\nToque em Escolher imagem, selecione na galeria e toque em Imprimir imagem.\n\n4. Imprimir QR Code\nDigite o conteúdo e toque em Imprimir QR Code.\n\n5. Impressão em lote\nAdicione textos, imagens e QR Codes ao lote e toque em Imprimir lote. Os itens saem em sequência, com avanço de papel entre eles.\n\n6. Papel\nTestar avanço de papel avança um pedaço maior, para conferir. Avançar papel +3 mm avança 3 mm por toque. O papel só avança: a impressora não consegue recuar o papel.\n\n7. Bateria\nA carga da bateria aparece no canto superior esquerdo da tela inicial, abaixo do nome do app, quando a impressora envia o status (ao conectar e durante a impressão).\n\n8. Odômetro\nNo menu (três pontinhos no canto superior direito), toque em Odômetro para ver o total já impresso, em metros.\n\n9. Backup\nNo menu, toque em Backup (Exportar / Importar) para salvar o total impresso num arquivo JSON ou restaurar num aparelho novo.\n\n10. Modelo\nEscolha o modelo da sua impressora. A MXW01 usa o protocolo V5X; GB01, GB02, GB03, MX05, MX06 e MX10 usam o protocolo antigo.</string>
+    <string name="help_text">1. Conectar\nToque em Buscar impressora e escolha a sua na lista. Depois toque em Conectar. A luz da impressora para de piscar quando conecta. Na MXW01, pressione o botão da impressora para acordá-la antes de imprimir.\n\n2. Imprimir texto\nDigite o texto, escolha o tamanho da fonte (altura da letra na impressão, de 5 mm a 45 mm), o alinhamento (esquerda, centro ou direita) e a rotação, e toque em Imprimir texto.\n\n3. Imprimir foto ou imagem\nToque em Escolher imagem, selecione na galeria e toque em Imprimir imagem.\n\n4. Imprimir QR Code\nDigite o conteúdo e toque em Imprimir QR Code.\n\n5. Impressão em lote\nAdicione textos, imagens e QR Codes ao lote e toque em Imprimir lote. Os itens saem em sequência, com avanço de papel entre eles. Os textos do lote usam o tamanho da fonte e o alinhamento escolhidos na tela inicial.\n\n6. Papel\nTestar avanço de papel avança um pedaço maior, para conferir. Avançar papel +3 mm avança 3 mm por toque. O papel só avança: a impressora não consegue recuar o papel.\n\n7. Bateria\nA carga da bateria aparece no canto superior esquerdo da tela inicial, abaixo do nome do app, quando a impressora envia o status (ao conectar e durante a impressão).\n\n8. Hodômetro\nNo menu (três pontinhos no canto superior direito), toque em Hodômetro para ver o total já impresso, em metros.\n\n9. Backup\nNo menu, toque em Backup (Exportar / Importar) para salvar o total impresso num arquivo JSON ou restaurar num aparelho novo.\n\n10. Modelo\nEscolha o modelo da sua impressora. A MXW01 usa o protocolo V5X; GB01, GB02, GB03, MX05, MX06 e MX10 usam o protocolo antigo.</string>
 
     <string name="about_version">Versão %1$s</string>
     <string name="about_created_by">Criação: Ricardo Barabas</string>
@@ -78,5 +80,21 @@
         <item>90°</item>
         <item>180°</item>
         <item>270°</item>
+    </string-array>
+
+    <string-array name="text_size_options">
+        <item>5 mm</item>
+        <item>8 mm</item>
+        <item>12 mm</item>
+        <item>18 mm</item>
+        <item>25 mm</item>
+        <item>35 mm</item>
+        <item>45 mm</item>
+    </string-array>
+
+    <string-array name="text_align_options">
+        <item>Esquerda</item>
+        <item>Centro</item>
+        <item>Direita</item>
     </string-array>
 </resources>

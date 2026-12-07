@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.catminiprint"
         minSdk = 26
         targetSdk = 34
-        versionCode = 11
-        versionName = "2.8"
+        versionCode = 12
+        versionName = "2.9"
     }
 
     // As fontes em assets/ precisam ficar sem compressão no APK, senão o

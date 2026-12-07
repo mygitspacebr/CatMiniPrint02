@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Rect
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -224,14 +225,25 @@ object CatProtocol {
         return lines
     }
 
-    /** Renderiza texto num bitmap branco de 384 px de largura (fonte do sistema). */
-    fun renderTextToBitmap(text: String, textSizeSp: Float, density: Float): Bitmap {
+    /**
+     * Renderiza texto num bitmap branco de 384 px de largura (fonte do sistema).
+     * `letterHeightMm` é a altura da letra (como o "A") na impressão, em
+     * milímetros (200 DPI: 0,127 mm por linha). A fonte é medida com a letra
+     * "A" e ajustada para a altura pedida, sem depender da densidade da tela.
+     */
+    fun renderTextToBitmap(text: String, letterHeightMm: Double, alignment: Layout.Alignment): Bitmap {
+        val targetCapPx = (letterHeightMm / 0.127).roundToInt().coerceAtLeast(4)
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
         paint.color = Color.BLACK
-        paint.textSize = textSizeSp * density
+        val probeSize = 100f
+        paint.textSize = probeSize
+        val bounds = Rect()
+        paint.getTextBounds("A", 0, 1, bounds)
+        val probeCap = bounds.height().coerceAtLeast(1)
+        paint.textSize = probeSize * targetCapPx / probeCap
         val width = PRINTER_WIDTH
         val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, width - 16)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+            .setAlignment(alignment)
             .setLineSpacing(0f, 1.15f)
             .setIncludePad(true)
             .build()

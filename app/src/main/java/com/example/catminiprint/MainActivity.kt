@@ -11,6 +11,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.text.Layout
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -45,6 +46,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var editQr: EditText
     private lateinit var spinnerModel: Spinner
     private lateinit var spinnerRotation: Spinner
+    private lateinit var spinnerTextSize: Spinner
+    private lateinit var spinnerTextAlign: Spinner
     private lateinit var spinnerDevice: Spinner
     private lateinit var checkNewKind: CheckBox
     private lateinit var imagePreview: ImageView
@@ -104,6 +107,8 @@ class MainActivity : AppCompatActivity() {
         editQr = findViewById(R.id.editQr)
         spinnerModel = findViewById(R.id.spinnerModel)
         spinnerRotation = findViewById(R.id.spinnerRotation)
+        spinnerTextSize = findViewById(R.id.spinnerTextSize)
+        spinnerTextAlign = findViewById(R.id.spinnerTextAlign)
         spinnerDevice = findViewById(R.id.spinnerDevice)
         checkNewKind = findViewById(R.id.checkNewKind)
         imagePreview = findViewById(R.id.imagePreview)
@@ -267,6 +272,28 @@ class MainActivity : AppCompatActivity() {
         else -> 0
     }
 
+    /** Altura da letra escolhida, em milímetros (padrão 5 mm, como antes). */
+    private fun selectedTextSizeMm(): Double = when (spinnerTextSize.selectedItemPosition) {
+        1 -> 8.0
+        2 -> 12.0
+        3 -> 18.0
+        4 -> 25.0
+        5 -> 35.0
+        6 -> 45.0
+        else -> 5.0
+    }
+
+    private fun selectedTextAlign(): Layout.Alignment = when (spinnerTextAlign.selectedItemPosition) {
+        1 -> Layout.Alignment.ALIGN_CENTER
+        2 -> Layout.Alignment.ALIGN_OPPOSITE
+        else -> Layout.Alignment.ALIGN_NORMAL
+    }
+
+    private fun applyTextSettings() {
+        printer.textSizeMm = selectedTextSizeMm()
+        printer.textAlignment = selectedTextAlign()
+    }
+
     private fun onPrintTextClicked() {
         val text = editText.text.toString()
         if (text.isBlank()) {
@@ -274,8 +301,8 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val rotation = selectedRotation()
-        val density = resources.displayMetrics.density
-        Thread { printer.printText(text, rotation, density) }.start()
+        applyTextSettings()
+        Thread { printer.printText(text, rotation) }.start()
     }
 
     private fun onPrintImageClicked() {
@@ -362,8 +389,8 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val rotation = selectedRotation()
-        val density = resources.displayMetrics.density
-        Thread { printer.printBatch(items, rotation, density) }.start()
+        applyTextSettings()
+        Thread { printer.printBatch(items, rotation) }.start()
     }
 
     // ---------------- Utilidades de tela ----------------

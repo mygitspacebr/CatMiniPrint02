@@ -170,6 +170,22 @@ na conexão, para facilitar o diagnóstico.
   pedidos mais os ~13 mm do avanço extra de fim de impressão da
   impressora. O nome do arquivo de backup da v2.5 foi mantido.
 
+### v2.7 — Hodômetro, tamanho e alinhamento do texto
+
+- **Hodômetro:** o menu e a tela passam a usar "Hodômetro" em vez de
+  "Odômetro" (só o nome visível mudou; por dentro continua igual).
+- **Tamanho da fonte do texto:** menu drop down na tela inicial, com
+  a altura da letra na impressão: 5 mm, 8 mm, 12 mm, 18 mm, 25 mm,
+  35 mm e 45 mm (máximo). A altura é medida na letra (como o "A") e
+  não depende da densidade da tela do celular — antes era fixa em
+  36 sp, o que dava uns 5,5 mm no Moto G20; o padrão continua 5 mm.
+- **Alinhamento do texto:** menu drop down na tela inicial, com
+  Esquerda, Centro e Direita. Vale para a impressão de texto e para
+  os textos do lote.
+- **Ajuda:** texto atualizado com o Hodômetro, o tamanho da fonte e
+  o alinhamento; fonte da tela de Ajuda aumentada de 14 sp para
+  16 sp (uns 15% a mais).
+
 ## Licença
 
 Código escrito do zero para este projeto. O protocolo usado é documentado

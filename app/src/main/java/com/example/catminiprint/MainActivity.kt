@@ -8,10 +8,12 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.Layout
+import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -48,6 +50,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var spinnerRotation: Spinner
     private lateinit var spinnerTextSize: Spinner
     private lateinit var spinnerTextAlign: Spinner
+    private lateinit var spinnerFont: Spinner
     private lateinit var spinnerDevice: Spinner
     private lateinit var checkNewKind: CheckBox
     private lateinit var imagePreview: ImageView
@@ -109,7 +112,10 @@ class MainActivity : AppCompatActivity() {
         spinnerRotation = findViewById(R.id.spinnerRotation)
         spinnerTextSize = findViewById(R.id.spinnerTextSize)
         spinnerTextAlign = findViewById(R.id.spinnerTextAlign)
+        spinnerFont = findViewById(R.id.spinnerFont)
         spinnerDevice = findViewById(R.id.spinnerDevice)
+        // Tamanho padrão continua 5 mm (agora é o índice 3, com 2 / 2,5 / 3 mm antes).
+        spinnerTextSize.setSelection(3)
         checkNewKind = findViewById(R.id.checkNewKind)
         imagePreview = findViewById(R.id.imagePreview)
 
@@ -274,12 +280,15 @@ class MainActivity : AppCompatActivity() {
 
     /** Altura da letra escolhida, em milímetros (padrão 5 mm, como antes). */
     private fun selectedTextSizeMm(): Double = when (spinnerTextSize.selectedItemPosition) {
-        1 -> 8.0
-        2 -> 12.0
-        3 -> 18.0
-        4 -> 25.0
-        5 -> 35.0
-        6 -> 45.0
+        0 -> 2.0
+        1 -> 2.5
+        2 -> 3.0
+        4 -> 8.0
+        5 -> 12.0
+        6 -> 18.0
+        7 -> 25.0
+        8 -> 35.0
+        9 -> 45.0
         else -> 5.0
     }
 
@@ -289,9 +298,37 @@ class MainActivity : AppCompatActivity() {
         else -> Layout.Alignment.ALIGN_NORMAL
     }
 
+    // Fontes embutidas (assets/fonts/, baixadas pelo workflow): carregadas
+    // uma vez e guardadas aqui. Se alguma falhar, usa a fonte padrão.
+    private val bundledFonts = mutableMapOf<String, Typeface>()
+
+    private fun loadBundledFont(assetPath: String, variation: String?): Typeface {
+        return bundledFonts.getOrPut(assetPath) {
+            try {
+                val builder = Typeface.Builder(assets, assetPath)
+                if (variation != null) builder.setFontVariationSettings(variation)
+                builder.build()
+            } catch (e: Exception) {
+                Log.e("CatMiniPrint", "Não foi possível carregar a fonte $assetPath", e)
+                Typeface.DEFAULT
+            }
+        }
+    }
+
+    private fun selectedFontTypeface(): Typeface = when (spinnerFont.selectedItemPosition) {
+        1 -> Typeface.create("sans-serif", Typeface.NORMAL) // Roboto
+        2 -> Typeface.MONOSPACE // Roboto Mono
+        // Doto: pontos redondos (ROND 100), peso médio (wght 500).
+        3 -> loadBundledFont("fonts/doto.ttf", "'ROND' 100, 'wght' 500")
+        4 -> loadBundledFont("fonts/dotgothic16.ttf", null)
+        5 -> loadBundledFont("fonts/courierprime.ttf", null)
+        else -> Typeface.DEFAULT // Padrão
+    }
+
     private fun applyTextSettings() {
         printer.textSizeMm = selectedTextSizeMm()
         printer.textAlignment = selectedTextAlign()
+        printer.textTypeface = selectedFontTypeface()
     }
 
     private fun onPrintTextClicked() {

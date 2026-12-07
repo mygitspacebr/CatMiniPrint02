@@ -18,6 +18,7 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.text.Layout
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -98,6 +99,12 @@ class CatPrinter(private val context: Context) {
 
     /** Escuridão da impressão MXW01, 1..5 (padrão 5). */
     var darkness: Int = 5
+
+    /** Altura da letra do texto impresso, em milímetros (padrão 5 mm). */
+    var textSizeMm: Double = 5.0
+
+    /** Alinhamento do texto impresso (padrão: esquerda). */
+    var textAlignment: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL
 
     private val bluetoothAdapter: BluetoothAdapter? by lazy {
         (context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter
@@ -660,8 +667,8 @@ class CatPrinter(private val context: Context) {
         }
     }
 
-    fun printText(text: String, rotationDegrees: Int, density: Float) {
-        val bitmap = CatProtocol.renderTextToBitmap(text, 36f, density)
+    fun printText(text: String, rotationDegrees: Int) {
+        val bitmap = CatProtocol.renderTextToBitmap(text, textSizeMm, textAlignment)
         printBitmap(bitmap, rotationDegrees)
     }
 
@@ -675,7 +682,7 @@ class CatPrinter(private val context: Context) {
     }
 
     /** Imprime todos os itens da fila em sequência, com avanço entre eles. */
-    fun printBatch(items: List<PrintItem>, rotationDegrees: Int, density: Float) {
+    fun printBatch(items: List<PrintItem>, rotationDegrees: Int) {
         if (!isConnected) {
             log("Não conectado a nenhuma impressora.")
             return
@@ -688,7 +695,7 @@ class CatPrinter(private val context: Context) {
         for ((index, item) in items.withIndex()) {
             log("Item ${index + 1} de ${items.size}…")
             when (item) {
-                is PrintItem.Text -> printText(item.text, rotationDegrees, density)
+                is PrintItem.Text -> printText(item.text, rotationDegrees)
                 is PrintItem.Image -> printBitmap(item.bitmap, rotationDegrees)
                 is PrintItem.Qr -> printQr(item.content, rotationDegrees)
             }

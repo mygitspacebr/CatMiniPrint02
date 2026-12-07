@@ -152,6 +152,30 @@
             android:inputType="textMultiLine"
             android:minLines="3" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_text_size" />
+
+        <Spinner
+            android:id="@+id/spinnerTextSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/text_size_options" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_text_align" />
+
+        <Spinner
+            android:id="@+id/spinnerTextAlign"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/text_align_options" />
+
         <Button
             android:id="@+id/btnPrintText"
             android:layout_width="match_parent"

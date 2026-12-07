@@ -170,6 +170,15 @@ na conexão, para facilitar o diagnóstico.
   pedidos mais os ~13 mm do avanço extra de fim de impressão da
   impressora. O nome do arquivo de backup da v2.5 foi mantido.
 
+### v2.9 — Doto mais forte
+
+- **Doto com peso 900:** os pontos da Doto ficavam muito pequenos
+  depois de impressos (peso 500). A Doto é uma fonte variável, então
+  o peso subiu para 900, o máximo — os pontos ficam bem maiores e o
+  texto mais visível, sem perder o desenho redondo. Não precisa de
+  arquivo novo nem de mudar o workflow: o peso é um ajuste do mesmo
+  arquivo. Vale para todos os tamanhos de letra.
+
 ### v2.8 — tipo de fonte e tamanhos menores
 
 - **Tipo de fonte:** menu drop down na tela inicial, com Padrão,

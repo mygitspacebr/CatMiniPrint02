@@ -11,8 +11,14 @@ android {
         applicationId = "com.example.catminiprint"
         minSdk = 26
         targetSdk = 34
-        versionCode = 10
-        versionName = "2.7"
+        versionCode = 11
+        versionName = "2.8"
+    }
+
+    // As fontes em assets/ precisam ficar sem compressão no APK, senão o
+    // Typeface.Builder não consegue abri-las (o workflow baixa os .ttf).
+    androidResources {
+        noCompress += "ttf"
     }
 
     signingConfigs {

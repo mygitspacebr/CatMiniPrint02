@@ -22,6 +22,15 @@ jobs:
       - name: Decode debug keystore
         run: base64 -d app/debug.keystore.b64 > app/debug.keystore
 
+      - name: Download fonts
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          SHA=4662aa00aa3cbe69de11428b65ead922c2ab9683
+          curl -L -o app/src/main/assets/fonts/doto.ttf "https://raw.githubusercontent.com/google/fonts/$SHA/ofl/doto/Doto%5BROND%2Cwght%5D.ttf"
+          curl -L -o app/src/main/assets/fonts/dotgothic16.ttf "https://raw.githubusercontent.com/google/fonts/$SHA/ofl/dotgothic16/DotGothic16-Regular.ttf"
+          curl -L -o app/src/main/assets/fonts/courierprime.ttf "https://raw.githubusercontent.com/google/fonts/$SHA/ofl/courierprime/CourierPrime-Regular.ttf"
+          ls -la app/src/main/assets/fonts/
+
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
 

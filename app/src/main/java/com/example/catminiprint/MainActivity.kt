@@ -318,8 +318,8 @@ class MainActivity : AppCompatActivity() {
     private fun selectedFontTypeface(): Typeface = when (spinnerFont.selectedItemPosition) {
         1 -> Typeface.create("sans-serif", Typeface.NORMAL) // Roboto
         2 -> Typeface.MONOSPACE // Roboto Mono
-        // Doto: pontos redondos (ROND 100), peso médio (wght 500).
-        3 -> loadBundledFont("fonts/doto.ttf", "'ROND' 100, 'wght' 500")
+        // Doto: pontos redondos (ROND 100), peso 900 (o mais forte).
+        3 -> loadBundledFont("fonts/doto.ttf", "'ROND' 100, 'wght' 900")
         4 -> loadBundledFont("fonts/dotgothic16.ttf", null)
         5 -> loadBundledFont("fonts/courierprime.ttf", null)
         else -> Typeface.DEFAULT // Padrão

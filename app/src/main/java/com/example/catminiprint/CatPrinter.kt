@@ -15,6 +15,7 @@ import android.bluetooth.le.ScanSettings
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -105,6 +106,9 @@ class CatPrinter(private val context: Context) {
 
     /** Alinhamento do texto impresso (padrão: esquerda). */
     var textAlignment: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL
+
+    /** Fonte do texto impresso (padrão: a fonte do sistema). */
+    var textTypeface: Typeface = Typeface.DEFAULT
 
     private val bluetoothAdapter: BluetoothAdapter? by lazy {
         (context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter
@@ -668,7 +672,7 @@ class CatPrinter(private val context: Context) {
     }
 
     fun printText(text: String, rotationDegrees: Int) {
-        val bitmap = CatProtocol.renderTextToBitmap(text, textSizeMm, textAlignment)
+        val bitmap = CatProtocol.renderTextToBitmap(text, textSizeMm, textAlignment, textTypeface)
         printBitmap(bitmap, rotationDegrees)
     }
 

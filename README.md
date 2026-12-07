@@ -170,7 +170,23 @@ na conexão, para facilitar o diagnóstico.
   pedidos mais os ~13 mm do avanço extra de fim de impressão da
   impressora. O nome do arquivo de backup da v2.5 foi mantido.
 
-### v2.7 — Hodômetro, tamanho e alinhamento do texto
+### v2.8 — tipo de fonte e tamanhos menores
+
+- **Tipo de fonte:** menu drop down na tela inicial, com Padrão,
+  Roboto, Roboto Mono, Doto, DotGothic16 e Courier Prime. Vale para
+  a impressão de texto e para os textos do lote. Padrão e Roboto são
+  a mesma fonte no celular (a padrão do sistema é a Roboto).
+- **Tamanhos menores:** o menu de tamanho da fonte ganha 2 mm,
+  2,5 mm e 3 mm (agora vai de 2 mm a 45 mm). O padrão continua 5 mm.
+  A Doto fica mais parecida com uma impressora matricial de verdade
+  com a letra de 2,5 mm (tamanho 10 CPI das matriciais).
+- **Como as fontes chegam no app:** Doto, DotGothic16 e Courier Prime
+  são fontes gratuitas (licença OFL) baixadas pelo workflow, de uma
+  versão fixada do repositório Google Fonts, para
+  `app/src/main/assets/fonts/` antes do build. O workflow precisa do
+  passo "Download fonts" (arquivo `build-apk-v28.yml`); sem ele o app
+  compila, mas as três fontes caem para a Padrão. Roboto e Roboto Mono
+  são do próprio Android e não precisam de arquivo.
 
 - **Hodômetro:** o menu e a tela passam a usar "Hodômetro" em vez de
   "Odômetro" (só o nome visível mudou; por dentro continua igual).

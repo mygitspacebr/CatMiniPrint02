@@ -322,6 +322,9 @@ class MainActivity : AppCompatActivity() {
         3 -> loadBundledFont("fonts/doto.ttf", "'ROND' 100, 'wght' 900")
         4 -> loadBundledFont("fonts/dotgothic16.ttf", null)
         5 -> loadBundledFont("fonts/courierprime.ttf", null)
+        // DotMatrix Mono: matricial de pontos redondos, a mais forte e
+        // legível das matriciais (licença OFL, do projeto DotMatrix).
+        6 -> loadBundledFont("fonts/dotmatrixmono.ttf", null)
         else -> Typeface.DEFAULT // Padrão
     }
 

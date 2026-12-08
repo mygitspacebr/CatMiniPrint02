@@ -29,6 +29,8 @@ jobs:
           curl -L -o app/src/main/assets/fonts/doto.ttf "https://raw.githubusercontent.com/google/fonts/$SHA/ofl/doto/Doto%5BROND%2Cwght%5D.ttf"
           curl -L -o app/src/main/assets/fonts/dotgothic16.ttf "https://raw.githubusercontent.com/google/fonts/$SHA/ofl/dotgothic16/DotGothic16-Regular.ttf"
           curl -L -o app/src/main/assets/fonts/courierprime.ttf "https://raw.githubusercontent.com/google/fonts/$SHA/ofl/courierprime/CourierPrime-Regular.ttf"
+          DOTMATRIX_SHA=41362e6e1caed4938a54dd6f6b9b305956e0d07c
+          curl -L -o app/src/main/assets/fonts/dotmatrixmono.ttf "https://raw.githubusercontent.com/Gissio/font_DotMatrix/$DOTMATRIX_SHA/fonts/ttf/DotMatrixMono-Regular.ttf"
           ls -la app/src/main/assets/fonts/
 
       - name: Build debug APK

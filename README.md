@@ -170,6 +170,23 @@ na conexão, para facilitar o diagnóstico.
   pedidos mais os ~13 mm do avanço extra de fim de impressão da
   impressora. O nome do arquivo de backup da v2.5 foi mantido.
 
+### v2.10 — DotMatrix Mono
+
+- **Nova fonte DotMatrix Mono:** entra no menu drop down de tipo de
+  fonte (agora são sete opções). É uma fonte matricial de pontos
+  redondos, inspirada nas impressoras matriciais dos anos 1980
+  (Epson FX-80), e a mais forte e legível das três matriciais do app:
+  deposita bem mais tinta que a Doto peso 900 e que a 8Pin Matrix.
+  Vale para a impressão de texto e para os textos do lote.
+- **Licença aberta (OFL 1.1):** é do projeto DotMatrix
+  (github.com/Gissio/font_DotMatrix). O workflow baixa o arquivo
+  `DotMatrixMono-Regular.ttf` de uma versão fixada desse repositório
+  (commit 41362e6e1caed4938a54dd6f6b9b305956e0d07c) para
+  `app/src/main/assets/fonts/`, junto com as outras fontes. O workflow
+  precisa do passo "Download fonts" atualizado (arquivo
+  `build-apk-v210.yml`); sem ele o app compila, mas a DotMatrix Mono
+  cai para a Padrão.
+
 ### v2.9 — Doto mais forte
 
 - **Doto com peso 900:** os pontos da Doto ficavam muito pequenos
@@ -194,7 +211,7 @@ na conexão, para facilitar o diagnóstico.
   versão fixada do repositório Google Fonts, para
   `app/src/main/assets/fonts/` antes do build. O workflow precisa do
   passo "Download fonts" (arquivo `build-apk-v28.yml`); sem ele o app
-  compila, mas as três fontes caem para a Padrão. Roboto e Roboto Mono
+  compila, mas as fontes baixadas caem para a Padrão. Roboto e Roboto Mono
   são do próprio Android e não precisam de arquivo.
 
 - **Hodômetro:** o menu e a tela passam a usar "Hodômetro" em vez de
